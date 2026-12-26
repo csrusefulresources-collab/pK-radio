@@ -69,6 +69,503 @@
       "band": "FM",
       "urdu": true,
       "region": ""
+    },
+    {
+      "name": "101peshawar",
+      "url": "https://whmsonic.radio.gov.pk:8070/relay?type=http&nocache=9",
+      "band": "Web",
+      "urdu": true,
+      "region": ""
+    },
+    {
+      "name": "AAN FM Radio 91.60 Khanewal",
+      "url": "http://fusion.shoutca.st:8266/stream",
+      "band": "FM",
+      "urdu": true,
+      "region": "Punjab"
+    },
+    {
+      "name": "AK radio Trarkhal",
+      "url": "https://whmsonic.radio.gov.pk:8076/relay?type=http&nocache=9",
+      "band": "Web",
+      "urdu": true,
+      "region": ""
+    },
+    {
+      "name": "All4Masti",
+      "url": "http://stream.zeno.fm/bahhkuge5zhvv",
+      "band": "Web",
+      "urdu": true,
+      "region": "Punjab"
+    },
+    {
+      "name": "Awam Fm 94 Khushab",
+      "url": "https://server.mediacast4u.stream/8010/stream",
+      "band": "FM",
+      "urdu": true,
+      "region": ""
+    },
+    {
+      "name": "BAHAWAL PUR MW STATION",
+      "url": "https://whmsonic.radio.gov.pk:8088/stream?type=http&nocache=4",
+      "band": "MW",
+      "urdu": true,
+      "region": ""
+    },
+    {
+      "name": "City FM 89",
+      "url": "https://radio.cityfm89.com/stream",
+      "band": "FM",
+      "urdu": false,
+      "region": ""
+    },
+    {
+      "name": "Dhanak",
+      "url": "https://whmsonic.radio.gov.pk:7007/stream?type=http&nocache=12",
+      "band": "Web",
+      "urdu": true,
+      "region": ""
+    },
+    {
+      "name": "Djlive",
+      "url": "https://stream.rcast.net/71089",
+      "band": "Web",
+      "urdu": true,
+      "region": ""
+    },
+    {
+      "name": "Dostii4ever FM",
+      "url": "https://stream.zeno.fm/srioe7d4q8uuv",
+      "band": "FM",
+      "urdu": true,
+      "region": ""
+    },
+    {
+      "name": "Dunya News",
+      "url": "https://imob.dunyanews.tv/live/rddaudrgn.sdp/playlist.m3u8",
+      "band": "Web",
+      "urdu": true,
+      "region": ""
+    },
+    {
+      "name": "External Services",
+      "url": "https://whmsonic.radio.gov.pk:7006/stream",
+      "band": "Web",
+      "urdu": true,
+      "region": ""
+    },
+    {
+      "name": "fm",
+      "url": "http://canada1.reliastream.com:8191/stream",
+      "band": "FM",
+      "urdu": false,
+      "region": ""
+    },
+    {
+      "name": "FM 100 Pakistan",
+      "url": "http://162.244.80.118:4900/;stream.mp3",
+      "band": "FM",
+      "urdu": true,
+      "region": ""
+    },
+    {
+      "name": "FM 100 Pakistan Gujrat",
+      "url": "http://162.244.80.118:4900/stream.mp3?ver=682776",
+      "band": "FM",
+      "urdu": true,
+      "region": "Punjab"
+    },
+    {
+      "name": "FM 100 Pakistan Hyderabad",
+      "url": "http://162.244.80.118:3024/stream.mp3?ver=517748",
+      "band": "FM",
+      "urdu": true,
+      "region": "Sindh"
+    },
+    {
+      "name": "FM 100 Pakistan Islamabad",
+      "url": "http://162.244.80.118:4900/stream.mp3?ver=604498",
+      "band": "FM",
+      "urdu": true,
+      "region": ""
+    },
+    {
+      "name": "FM 100 Pakistan Jhelum",
+      "url": "http://162.244.80.118:4900/stream.mp3",
+      "band": "FM",
+      "urdu": true,
+      "region": "Punjab"
+    },
+    {
+      "name": "FM 100 Pakistan Karachi",
+      "url": "http://162.244.80.118:3024/stream.mp3?ver=349829",
+      "band": "FM",
+      "urdu": true,
+      "region": "Sindh"
+    },
+    {
+      "name": "FM 101 Islamabad",
+      "url": "https://whmsonic.radio.gov.pk:7008/stream",
+      "band": "FM",
+      "urdu": true,
+      "region": ""
+    },
+    {
+      "name": "FM 101 Karachi",
+      "url": "https://whmsonic.radio.gov.pk:8048/stream",
+      "band": "FM",
+      "urdu": false,
+      "region": "Sindh"
+    },
+    {
+      "name": "FM 101 Khairpur",
+      "url": "https://whmsonic.radio.gov.pk:8054/stream",
+      "band": "FM",
+      "urdu": false,
+      "region": "Sindh"
+    },
+    {
+      "name": "FM 101 Larkana",
+      "url": "https://whmsonic.radio.gov.pk:8050/stream",
+      "band": "FM",
+      "urdu": false,
+      "region": "Sindh"
+    },
+    {
+      "name": "FM 101 Mithi",
+      "url": "https://whmsonic.radio.gov.pk:8052/stream",
+      "band": "FM",
+      "urdu": false,
+      "region": "Sindh"
+    },
+    {
+      "name": "FM 101 Sargodha",
+      "url": "https://whmsonic.radio.gov.pk:8040/relay",
+      "band": "FM",
+      "urdu": false,
+      "region": "Punjab"
+    },
+    {
+      "name": "FM 93 Chitral",
+      "url": "https://whmsonic.radio.gov.pk:8066/relay",
+      "band": "FM",
+      "urdu": false,
+      "region": "Khyber Pakhtunkhwa"
+    },
+    {
+      "name": "FM 93 Faisalabad",
+      "url": "https://whmsonic.radio.gov.pk:8022/relay",
+      "band": "FM",
+      "urdu": false,
+      "region": "Punjab"
+    },
+    {
+      "name": "FM 93 Karachi",
+      "url": "https://whmsonic.radio.gov.pk:7022/stream",
+      "band": "FM",
+      "urdu": false,
+      "region": "Sindh"
+    },
+    {
+      "name": "FM 93 Lahore",
+      "url": "https://whmsonic.radio.gov.pk:8088/stream",
+      "band": "FM",
+      "urdu": false,
+      "region": "Punjab"
+    },
+    {
+      "name": "FM 93 Mianwali",
+      "url": "https://whmsonic.radio.gov.pk:8028/relay",
+      "band": "FM",
+      "urdu": false,
+      "region": "Punjab"
+    },
+    {
+      "name": "FM 93 Multan",
+      "url": "https://whmsonic.radio.gov.pk:8032/stream",
+      "band": "FM",
+      "urdu": false,
+      "region": "Punjab"
+    },
+    {
+      "name": "FM 93 Rawalpindi",
+      "url": "https://whmsonic.radio.gov.pk:8036/relay",
+      "band": "FM",
+      "urdu": false,
+      "region": "Punjab"
+    },
+    {
+      "name": "fm...",
+      "url": "http://n0a.radiojar.com/htnudfgugm8uv?rj-ttl=5&rj-tok=AAABjGvN8wYArmabhGP5SLHW1A",
+      "band": "FM",
+      "urdu": false,
+      "region": ""
+    },
+    {
+      "name": "fm.92",
+      "url": "http://s33.myradiostream.com:13872/listen.m4a",
+      "band": "FM",
+      "urdu": false,
+      "region": ""
+    },
+    {
+      "name": "FriendChatZone Radio",
+      "url": "https://radio.friendchatzone.com/listen/friendchatzone/radio.mp3",
+      "band": "Web",
+      "urdu": true,
+      "region": ""
+    },
+    {
+      "name": "FunCafe",
+      "url": "https://radio.fun.cafe/radio/8800/radio.mp3?FunCafe=",
+      "band": "Web",
+      "urdu": true,
+      "region": ""
+    },
+    {
+      "name": "FunChatCorner Radio",
+      "url": "https://panel.radiochatcorner.com/listen/funchatcorner/radio.mp3",
+      "band": "Web",
+      "urdu": true,
+      "region": ""
+    },
+    {
+      "name": "Highrise 24/7 Radio - PAKISTAN",
+      "url": "http://78.154.103.2:9326/stream",
+      "band": "Web",
+      "urdu": false,
+      "region": ""
+    },
+    {
+      "name": "Hot FM 105",
+      "url": "http://172.93.237.106:8000/listen.mp3",
+      "band": "FM",
+      "urdu": true,
+      "region": ""
+    },
+    {
+      "name": "HOT FM Karachi",
+      "url": "http://172.93.237.106:8000/",
+      "band": "FM",
+      "urdu": true,
+      "region": ""
+    },
+    {
+      "name": "Hot fm Nawabshah",
+      "url": "https://stream.zeno.fm/t961q1d0vp6vv/",
+      "band": "FM",
+      "urdu": false,
+      "region": ""
+    },
+    {
+      "name": "Hum FM 106.2",
+      "url": "https://server.mediacast4u.stream/8002/stream",
+      "band": "FM",
+      "urdu": true,
+      "region": "Sindh"
+    },
+    {
+      "name": "Insaf Radio",
+      "url": "https://cdn.voscast.com/resources/?key=4e1e2d7ac97ea7ad9493c529df2ab16c&c=wmp",
+      "band": "Web",
+      "urdu": false,
+      "region": ""
+    },
+    {
+      "name": "Jeay FM Larkana",
+      "url": "https://ssl.rockhost.com/proxy/larkana?mp=%2Fstream",
+      "band": "FM",
+      "urdu": true,
+      "region": ""
+    },
+    {
+      "name": "Kompis FM",
+      "url": "https://eu2.fastcast4u.com/proxy/kompisfm?mp=%2F1",
+      "band": "FM",
+      "urdu": true,
+      "region": ""
+    },
+    {
+      "name": "Liberty Beats Radio",
+      "url": "https://cast5.my-control-panel.com/proxy/libertybeats/stream",
+      "band": "Web",
+      "urdu": true,
+      "region": ""
+    },
+    {
+      "name": "Life Style Radio",
+      "url": "https://cast6.asurahosting.com/proxy/lifestyleradio/stream",
+      "band": "Web",
+      "urdu": true,
+      "region": ""
+    },
+    {
+      "name": "live",
+      "url": "http://live.mp3quran.net:9752/",
+      "band": "Web",
+      "urdu": false,
+      "region": ""
+    },
+    {
+      "name": "Love-Islam-Radio",
+      "url": "https://stream-52.zeno.fm/f9h69cgbu68uv",
+      "band": "Web",
+      "urdu": true,
+      "region": ""
+    },
+    {
+      "name": "Mera FM 107.4",
+      "url": "https://samaakhi107-itelservices.radioca.st/stream",
+      "band": "FM",
+      "urdu": true,
+      "region": ""
+    },
+    {
+      "name": "Mera FM 107.4 Lahore",
+      "url": "https://samaalhr107-itelservices.radioca.st/stream",
+      "band": "FM",
+      "urdu": true,
+      "region": ""
+    },
+    {
+      "name": "mychatcafe",
+      "url": "https://stream.zeno.fm/8na18w2mcq8uv",
+      "band": "Web",
+      "urdu": true,
+      "region": ""
+    },
+    {
+      "name": "NCAC",
+      "url": "https://whmsonic.radio.gov.pk:7004/stream",
+      "band": "Web",
+      "urdu": true,
+      "region": ""
+    },
+    {
+      "name": "Papa John's Pizza Pakistan",
+      "url": "http://162.252.85.85:7086/",
+      "band": "Web",
+      "urdu": true,
+      "region": "Sindh"
+    },
+    {
+      "name": "Radio Bakwas",
+      "url": "https://stream.zeno.fm/9htu0k0vsuquv",
+      "band": "Web",
+      "urdu": true,
+      "region": ""
+    },
+    {
+      "name": "Radio Mirpur",
+      "url": "https://whmsonic.radio.gov.pk:8074/?type=http&nocache=9",
+      "band": "Web",
+      "urdu": true,
+      "region": ""
+    },
+    {
+      "name": "Radio Pakistan D.I. Khan MW 711",
+      "url": "https://whmsonic.radio.gov.pk:7000/Dikhan",
+      "band": "MW",
+      "urdu": false,
+      "region": "Khyber Pakhtunkhwa"
+    },
+    {
+      "name": "Radio Pakistan Hyderabad MW 1008 KHz",
+      "url": "https://whmsonic.radio.gov.pk:8042/stream",
+      "band": "MW",
+      "urdu": false,
+      "region": "Sindh"
+    },
+    {
+      "name": "Radio Pakistan Islamabad",
+      "url": "https://whmsonic.radio.gov.pk:7003/stream",
+      "band": "Web",
+      "urdu": false,
+      "region": ""
+    },
+    {
+      "name": "Radio Pakistan Lahore",
+      "url": "https://whmsonic.radio.gov.pk:8026/relay?type=http&nocache=9",
+      "band": "Web",
+      "urdu": true,
+      "region": ""
+    },
+    {
+      "name": "Radio Pakistan Multan",
+      "url": "https://whmsonic.radio.gov.pk:8034/stream?type=http&nocache=12",
+      "band": "Web",
+      "urdu": true,
+      "region": ""
+    },
+    {
+      "name": "Radio Pakistan Multan MW",
+      "url": "https://whmsonic.radio.gov.pk:8034/stream",
+      "band": "MW",
+      "urdu": false,
+      "region": "Punjab"
+    },
+    {
+      "name": "Radio Pakistan Peshawar",
+      "url": "https://whmsonic.radio.gov.pk:8072/relay?type=http&nocache=9](https://whmsonic.radio.gov.pk:8072/relay?type=http&nocache=9",
+      "band": "Web",
+      "urdu": false,
+      "region": "Khyber Pakhtunkhwa"
+    },
+    {
+      "name": "Radio Pakistan Peshawar MW",
+      "url": "https://whmsonic.radio.gov.pk:8072/relay",
+      "band": "MW",
+      "urdu": false,
+      "region": "Khyber Pakhtunkhwa"
+    },
+    {
+      "name": "Radio Pakistan Quetta MW",
+      "url": "https://whmsonic.radio.gov.pk:8060/relay",
+      "band": "MW",
+      "urdu": false,
+      "region": "Balochistan"
+    },
+    {
+      "name": "Radio Pakistan World Service",
+      "url": "https://whmsonic.radio.gov.pk:7005/stream",
+      "band": "Web",
+      "urdu": false,
+      "region": ""
+    },
+    {
+      "name": "Radio Pakistan WS",
+      "url": "https://whmsonic.radio.gov.pk:7005/stream?type=http&nocache=12",
+      "band": "Web",
+      "urdu": true,
+      "region": ""
+    },
+    {
+      "name": "SACHAL sport live",
+      "url": "http://167.114.131.90:2758/stream2",
+      "band": "Web",
+      "urdu": false,
+      "region": "Sindh"
+    },
+    {
+      "name": "Shopen Anime Radio",
+      "url": "https://s97.radiolize.com:8040/radio.mp3",
+      "band": "Web",
+      "urdu": false,
+      "region": ""
+    },
+    {
+      "name": "Sindh fm",
+      "url": "http://167.114.131.90:2758/",
+      "band": "FM",
+      "urdu": true,
+      "region": "Sindh"
+    },
+    {
+      "name": "Universal Health Radio (اردو)",
+      "url": "https://radio.universalhealthradio.org/uhr-ur.mp3",
+      "band": "Web",
+      "urdu": true,
+      "region": ""
     }
   ]
 }
