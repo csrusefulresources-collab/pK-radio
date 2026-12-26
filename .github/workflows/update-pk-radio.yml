@@ -1,0 +1,108 @@
+name: Auto Update PK Radio API
+
+on:
+  schedule:
+    # Har 12 ghante baad khud update hoga
+    - cron: '0 */12 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-pk-json:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Fetch All Active Pakistan Radio Stations
+        run: |
+          python3 - << 'EOF'
+          import json
+          import urllib.request
+          import re
+
+          # Permanent National & Provincial Radio Pakistan Channels
+          stations = [
+              {
+                  "name": "Sawt ul Quran Radio Pakistan Live",
+                  "url": "https://whmsonic.radio.gov.pk:7002/stream?type=http&nocache=12"
+              },
+              {
+                  "name": "Radio Pakistan News and Current Affairs",
+                  "url": "https://whmsonic.radio.gov.pk:7004/stream?type=http&nocache=12"
+              },
+              {
+                  "name": "Radio Pakistan Planet FM 87.6",
+                  "url": "https://whmsonic.radio.gov.pk:7000/stream?type=http&nocache=12"
+              },
+              {
+                  "name": "Radio Pakistan FM 101 Islamabad",
+                  "url": "https://whmsonic.radio.gov.pk:7008/stream?type=http&nocache=12"
+              },
+              {
+                  "name": "Radio Pakistan FM 101 Lahore",
+                  "url": "https://whmsonic.radio.gov.pk:7012/stream?type=http&nocache=12"
+              },
+              {
+                  "name": "Radio Pakistan FM 101 Karachi",
+                  "url": "https://whmsonic.radio.gov.pk:7014/stream?type=http&nocache=12"
+              },
+              {
+                  "name": "Radio Pakistan FM 101 Peshawar",
+                  "url": "https://whmsonic.radio.gov.pk:7018/stream?type=http&nocache=12"
+              },
+              {
+                  "name": "Radio Pakistan FM 101 Quetta",
+                  "url": "https://whmsonic.radio.gov.pk:7020/stream?type=http&nocache=12"
+              },
+              {
+                  "name": "Radio Pakistan World Service",
+                  "url": "https://whmsonic.radio.gov.pk:7006/stream?type=http&nocache=12"
+              }
+          ]
+
+          seen_urls = {s["url"].rstrip("/") for s in stations}
+
+          # Tamam Pakistan FM, AM/MW aur Web Radio Stations fetch karein
+          endpoints = [
+              "https://de1.api.radio-browser.info/json/stations/search?countrycode=PK&hidebroken=true&limit=500",
+              "https://nl1.api.radio-browser.info/json/stations/search?country=Pakistan&hidebroken=true&limit=500"
+          ]
+
+          def clean_name(text):
+              text = re.sub(r"[-_*#|]+", " ", str(text))
+              text = re.sub(r"\s+", " ", text).strip()
+              return text
+
+          for api in endpoints:
+              try:
+                  req = urllib.request.Request(api, headers={"User-Agent": "PKRadioApp/1.0"})
+                  with urllib.request.urlopen(req, timeout=20) as resp:
+                      data = json.loads(resp.read().decode("utf-8"))
+                      for item in data:
+                          if item.get("lastcheckok") != 1:
+                              continue
+                          url = (item.get("url_resolved") or item.get("url") or "").strip()
+                          name = clean_name(item.get("name", ""))
+                          norm_url = url.rstrip("/")
+                          if name and url.startswith("http") and norm_url not in seen_urls:
+                              seen_urls.add(norm_url)
+                              stations.append({"name": name, "url": url})
+              except Exception as e:
+                  print("Skip endpoint:", api, e)
+
+          output = {"radios": stations}
+          with open("pk_radio_api.json", "w", encoding="utf-8") as f:
+              json.dump(output, f, indent=2, ensure_ascii=False)
+
+          print("Total Pakistan stations saved:", len(stations))
+          EOF
+
+      - name: Save Updated PK Radio JSON
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add pk_radio_api.json
+          git diff --staged --quiet || (git commit -m "Auto update Pakistan FM/MW radio stations" && git push)
