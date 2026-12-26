@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="ur-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pakistan Radio</title>
+<style>
+:root{--bg:#f3f7f4;--fg:#10261b;--card:#fff;--g:#0b6b3a;--line:#cfded5}
+@media(prefers-color-scheme:dark){:root{--bg:#0c1a13;--fg:#e8f2ec;--card:#14261c;--g:#4cc38a;--line:#28402f}}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 system-ui,sans-serif;padding:0 14px 130px}
+main,#bar div{max-width:640px;margin:auto}
+h1{color:var(--g)}
+input[type=search]{width:100%;box-sizing:border-box;padding:12px;font:inherit}
+button{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 12px;cursor:pointer}
+#tabs{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+#tabs .on{background:var(--g);color:var(--bg)}
+#list button{display:block;width:100%;text-align:left;margin:6px 0}
+#list .on{border:2px solid var(--g)}
+small{opacity:.7;display:block}
+#bar{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:2px solid var(--g);padding:10px}
+audio{width:100%}
+</style>
+</head>
+<body>
+<main>
+<h1>Pakistan Radio</h1>
+<input type="search" id="q" placeholder="Channel ya shehar talash karein">
+<div id="tabs"></div>
+<p id="info"></p>
+<div id="list"></div>
+<p><label>Apni JSON file kholein: <input type="file" id="file" accept=".json"></label></p>
+</main>
+<div id="bar"><div><b id="now">Koi channel chunein</b><audio id="a" controls></audio></div></div>
+<script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.17/dist/hls.min.js"></script>
+<script>
+const G=p=>`https://whmsonic.radio.gov.pk:${p}/stream?type=http&nocache=12`;
+let all=[["Sawt ul Quran",7002,0],["News and Current Affairs",7004,1],["Planet FM 87.6",7000,0],["FM 101 Islamabad",7008,1],["FM 101 Lahore",7012,1],["FM 101 Karachi",7014,1],["FM 101 Peshawar",7018,1],["FM 101 Quetta",7020,1],["World Service",7006,1]]
+.map(([n,p,u])=>({name:"Radio Pakistan "+n,url:G(p),urdu:!!u,band:n.includes("FM")?"FM":"Web",region:n.includes("Quetta")?"Balochistan":""}));
+all.push({name:"Suno Pakistan FM 89.4 Urdu",url:"https://stream.sunofm.pk/urdu",urdu:true,band:"FM",region:""});
+let tab="Sab",hls;
+const $=id=>document.getElementById(id);
+const tests={Sab:()=>1,Urdu:s=>s.urdu,FM:s=>s.band=="FM",MW:s=>s.band=="MW",Web:s=>s.band=="Web",Balochistan:s=>s.region=="Balochistan"};
+function draw(){
+  const q=$("q").value.toLowerCase();
+  const rows=all.filter(s=>tests[tab](s)&&(s.name+" "+(s.region||"")).toLowerCase().includes(q));
+  $("info").textContent=rows.length?rows.length+" channels":"Is filter mein koi channel nahin.";
+  $("list").replaceChildren(...rows.map(s=>{
+    const b=document.createElement("button"),m=document.createElement("small");
+    b.textContent=s.name;
+    m.textContent=[s.band,s.region,s.urdu?"Urdu":""].filter(Boolean).join(", ");
+    b.append(m);
+    if($("a").dataset.url==s.url)b.className="on";
+    b.onclick=()=>play(s);
+    return b;
+  }));
+  $("tabs").replaceChildren(...Object.keys(tests).map(t=>{
+    const b=document.createElement("button");
+    b.textContent=t;if(t==tab)b.className="on";
+    b.onclick=()=>{tab=t;draw()};
+    return b;
+  }));
+}
+function play(s){
+  const a=$("a");
+  if(hls){hls.destroy();hls=null}
+  a.dataset.url=s.url;
+  $("now").textContent=s.name;
+  if(s.url.includes(".m3u8")&&window.Hls&&Hls.isSupported()){hls=new Hls();hls.loadSource(s.url);hls.attachMedia(a)}
+  else a.src=s.url;
+  a.play().catch(()=>{$("now").textContent=s.name+" abhi nahin chal raha. Play dabayein ya doosra channel chunein."});
+  draw();
+}
+$("q").oninput=draw;
+$("file").onchange=async e=>{
+  try{all=JSON.parse(await e.target.files[0].text()).radios;draw()}
+  catch{$("info").textContent="Yeh file parhi nahin ja saki. Sahi JSON file chunein."}
+};
+fetch("pk_radio_api.json",{cache:"no-store"}).then(r=>r.json()).then(d=>{all=d.radios;draw()}).catch(()=>{});
+draw();
+</script>
+</body>
+</html>
