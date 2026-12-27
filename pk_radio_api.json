@@ -99,6 +99,13 @@
       "region": "Punjab"
     },
     {
+      "name": "AllForMasti",
+      "url": "https://stream.zeno.fm/bahhkuge5zhvv",
+      "band": "Web",
+      "urdu": true,
+      "region": "Islamabad"
+    },
+    {
       "name": "Awam Fm 94 Khushab",
       "url": "https://server.mediacast4u.stream/8010/stream",
       "band": "FM",
