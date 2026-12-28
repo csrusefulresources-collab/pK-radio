@@ -50,6 +50,7 @@ function draw(){
     m.textContent=[s.band,s.region,s.urdu?"Urdu":""].filter(Boolean).join(", ");
     b.append(m);
     if($("a").dataset.url==s.url)b.className="on";
+    if(!s.url){m.textContent+=" (online link nahin mila)";b.disabled=true}
     b.onclick=()=>play(s);
     return b;
   }));
@@ -60,13 +61,15 @@ function draw(){
     return b;
   }));
 }
-function play(s){
+function play(s,i=0){
+  const urls=[s.url,...(s.mirrors||[])],url=urls[i];
   const a=$("a");
   if(hls){hls.destroy();hls=null}
   a.dataset.url=s.url;
+  a.onerror=()=>{if(urls[i+1])play(s,i+1);else $("now").textContent=s.name+" abhi band hai. Doosra channel chunein."};
   $("now").textContent=s.name;
-  if(s.url.includes(".m3u8")&&window.Hls&&Hls.isSupported()){hls=new Hls();hls.loadSource(s.url);hls.attachMedia(a)}
-  else a.src=s.url;
+  if(url.includes(".m3u8")&&window.Hls&&Hls.isSupported()){hls=new Hls();hls.loadSource(url);hls.attachMedia(a)}
+  else a.src=url;
   a.play().catch(()=>{$("now").textContent=s.name+" abhi nahin chal raha. Play dabayein ya doosra channel chunein."});
   draw();
 }
