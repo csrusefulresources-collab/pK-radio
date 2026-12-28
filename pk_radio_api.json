@@ -449,6 +449,13 @@
       "region": ""
     },
     {
+      "name": "Pakistan fm 100",
+      "url": "http://167.114.131.90:4238/",
+      "band": "FM",
+      "urdu": true,
+      "region": ""
+    },
+    {
       "name": "Papa John's Pizza Pakistan",
       "url": "http://162.252.85.85:7086/",
       "band": "Web",
