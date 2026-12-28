@@ -2,104 +2,241 @@ name: Auto Update PK Radio API
 
 on:
   schedule:
-    - cron: '0 */12 * * *'
+    - cron: '17 */6 * * *'
   workflow_dispatch:
 
 permissions:
   contents: write
 
+concurrency:
+  group: pk-radio
+  cancel-in-progress: false
+
 jobs:
-  update-pk-json:
+  update:
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
 
-      - name: Fetch Pakistan Radio Stations
+      - name: Search, test and save stations
         run: |
-          python3 - << 'EOF'
-          import json, re, urllib.request
+          cat > /tmp/radio.py <<'EOF'
+          import json, os, re, html, subprocess, urllib.request
+          from urllib.parse import quote, urljoin
+          from concurrent.futures import ThreadPoolExecutor
 
-          G = "https://whmsonic.radio.gov.pk:{}/stream?type=http&nocache=12"
-          core = [
-              ("Sawt ul Quran Radio Pakistan Live", G.format(7002), False, ""),
-              ("Radio Pakistan News and Current Affairs", G.format(7004), True, ""),
-              ("Radio Pakistan Planet FM 87.6", G.format(7000), False, ""),
-              ("Radio Pakistan FM 101 Islamabad", G.format(7008), True, "Islamabad"),
-              ("Radio Pakistan FM 101 Lahore", G.format(7012), True, "Punjab"),
-              ("Radio Pakistan FM 101 Karachi", G.format(7014), True, "Sindh"),
-              ("Radio Pakistan FM 101 Peshawar", G.format(7018), True, "Khyber Pakhtunkhwa"),
-              ("Radio Pakistan FM 101 Quetta", G.format(7020), True, "Balochistan"),
-              ("Radio Pakistan World Service", G.format(7006), True, ""),
-              ("Suno Pakistan FM 89.4 Urdu", "https://stream.sunofm.pk/urdu", True, ""),
-          ]
-          BALOCH = r"baloch|quetta|gwadar|khuzdar|turbat|sibi|zhob|chaman|hub chowki|lasbela|panjgur|lalkar"
+          UA = "Mozilla/5.0 (PKRadio/3.0)"
+          MAX_FAILS = 4   # 4 lagataar nakami (taqreeban 1 din) ke baad channel hata dein
+          found = []      # (name, url, info)
 
-          def entry(name, url, urdu=False, region="", language="", manual=False):
-              text = (name + " " + region).lower()
-              if re.search(BALOCH, text):
-                  region = "Balochistan"
-              if re.search(r"\bfm\b|fm\s*\d", name, re.I):
-                  band = "FM"
-              elif re.search(r"\bmw\b|khz|\d\s*am\b", name, re.I):
-                  band = "MW"
-              else:
-                  band = "Web"
-              urdu = urdu or "urdu" in (name + " " + language).lower()
-              e = {"name": name, "url": url, "band": band, "urdu": urdu, "region": region}
-              if manual:
-                  e["manual"] = True
-              return e
+          def add(name, url, **info):
+              name = " ".join(html.unescape(str(name)).split())
+              url = str(url).strip()
+              if name and re.match(r"https?://", url):
+                  found.append((name, url, info))
 
+          def text(url):
+              req = urllib.request.Request(url, headers={"User-Agent": UA})
+              with urllib.request.urlopen(req, timeout=20) as r:
+                  return r.read(3_000_000).decode("utf-8", "ignore")
+
+          # 1. Aap ke manual channels aur purani list
           try:
               with open("pk_radio_api.json", encoding="utf-8") as f:
                   old = json.load(f).get("radios", [])
           except (OSError, ValueError):
               old = []
+          for s in old:
+              for u in [s.get("url", "")] + s.get("mirrors", []):
+                  add(s["name"], u, **{k: s[k] for k in ("urdu", "region", "manual") if k in s})
 
-          stations, seen = [], set()
-          def add(e):
-              key = e["url"].rstrip("/")
-              if key not in seen:
-                  seen.add(key)
-                  stations.append(e)
+          # 2. Radio Pakistan (bunyadi links)
+          G = "https://whmsonic.radio.gov.pk:{}/stream"
+          for n, p in [("Sawt ul Quran", 7002), ("News and Current Affairs", 7004), ("Planet FM 87.6", 7000),
+                       ("World Service", 7006), ("FM 101 Islamabad", 7008), ("FM 101 Lahore", 7012),
+                       ("FM 101 Karachi", 7014), ("FM 101 Peshawar", 7018), ("FM 101 Quetta", 7020)]:
+              add("Radio Pakistan " + n, G.format(p), urdu=p not in (7000, 7002))
+          add("Suno Pakistan FM 89.4 Urdu", "https://stream.sunofm.pk/urdu", urdu=True)
 
-          for s in old:  # aap ke apne add kiye hue channels
-              if s.get("manual"):
-                  add(entry(s["name"], s["url"], s.get("urdu", False), s.get("region", ""), manual=True))
-          for n, u, ur, rg in core:
-              add(entry(n, u, ur, rg))
+          # 3. GitHub ki community list
+          def community():
+              for i in json.loads(text("https://raw.githubusercontent.com/nabeelappsavvy/pakistan-radio-stations/main/stations.json")):
+                  for u in [i.get("streamUrl", "")] + i.get("mirrors", []):
+                      add(i.get("name", ""), u, region=i.get("city", ""), language=i.get("language", ""))
 
-          fetched = False
-          for host in ["de1", "de2", "nl1", "at1", "fi1"]:
-              api = f"https://{host}.api.radio-browser.info/json/stations/search?countrycode=PK&hidebroken=true&limit=1000"
+          # 4. radio-browser directory
+          def browser():
+              queries = ["countrycode=PK", "country=Pakistan", "tag=pakistan"]
+              queries += ["name=" + quote(w) for w in ("pakistan", "quetta", "baloch", "lalkar", "chiltan", "suno")]
+              for q in queries:
+                  for host in ("de1", "de2", "nl1", "at1", "fi1"):
+                      try:
+                          data = json.loads(text(f"https://{host}.api.radio-browser.info/json/stations/search?{q}&hidebroken=true&limit=1000"))
+                      except Exception:
+                          continue
+                      for i in data:
+                          # naam wali search mein sirf Pakistan ke channels
+                          if i.get("countrycode") in ("PK", "", None) or "tag=" in q:
+                              add(i.get("name", ""), i.get("url_resolved") or i.get("url", ""),
+                                  region=i.get("state", ""), language=i.get("language", ""))
+                      break
+
+          # 5. OnlineRadioBox Pakistan ke tamam pages
+          def radiobox():
+              seen = set()
+              for page in range(15):
+                  body = text(f"https://onlineradiobox.com/pk/?p={page}")
+                  new = 0
+                  for tag in re.findall(r"<button[^>]+stream=[^>]+>", body):
+                      a = {k.lower(): v for k, v in re.findall(r'(\w+)="([^"]*)"', tag)}
+                      if a.get("stream") and a["stream"] not in seen:
+                          seen.add(a["stream"])
+                          new += 1
+                          add(a.get("radioname", ""), html.unescape(a["stream"]))
+                  if not new:
+                      break
+
+          # 6. Zeno.FM: maloom pages se shuru, milte julte Pakistani channels tak
+          def zeno():
+              todo = ["fm-88-chiltan", "suno-fm-bln", "suno-fm-multan", "suno-fm-timergirah", "FM-World-Pakistan",
+                      "spice-fm-107", "rose-fm-90", "bol-fm-88", "radio-karachi-fm-96", "swat-radio-station"]
+              done = set()
+              while todo and len(done) < 120:
+                  slug = todo.pop(0)
+                  if slug in done:
+                      continue
+                  done.add(slug)
+                  try:
+                      body = text(f"https://zeno.fm/radio/{slug}/")
+                  except Exception:
+                      continue
+                  link = re.search(r"https://stream\.zeno\.fm/[a-z0-9]+", body)
+                  title = re.search(r"<title[^>]*>(?:Listen to )?([^<|]+)", body)
+                  if "/countries/Pakistan" in body:
+                      if link and title:
+                          add(title.group(1), link.group(0))
+                      todo += [s for s in re.findall(r'href="/radio/([\w-]+)/?"', body)
+                               if s not in ("countries", "genres", "languages")]
+
+          # 7. sources.txt: koi bhi webpage, M3U ya PLS link (har line mein ek)
+          def custom():
+              if not os.path.exists("sources.txt"):
+                  return
+              for src in open("sources.txt", encoding="utf-8").read().split():
+                  if not src.startswith("http"):
+                      continue
+                  try:
+                      body = text(src)
+                  except Exception as e:
+                      print("Source skip:", src, e)
+                      continue
+                  title = re.search(r"<title[^>]*>([^<]+)", body)
+                  default = title.group(1) if title else src.split("/")[2]
+                  if "#EXTM3U" in body:
+                      for n, u in re.findall(r"#EXTINF:[^\n]*,([^\n]+)\n\s*(http\S+)", body):
+                          add(n, u)
+                  elif "[playlist]" in body.lower():
+                      for u in re.findall(r"File\d+=(http\S+)", body):
+                          add(default, u)
+                  else:
+                      pat = r"""["'](https?://[^"'\s<>]+(?:\.mp3|\.aac|\.m3u8|/stream|/relay|/listen)[^"'\s<>]*)"""
+                      for u in set(re.findall(pat, body)):
+                          add(default, urljoin(src, html.unescape(u)))
+
+          for source in (community, browser, radiobox, zeno, custom):
+              before = len(found)
               try:
-                  req = urllib.request.Request(api, headers={"User-Agent": "PKRadioApp/1.1"})
-                  with urllib.request.urlopen(req, timeout=20) as r:
-                      data = json.load(r)
+                  source()
               except Exception as e:
-                  print("Skip:", host, e)
+                  print("Skip:", source.__name__, e)
+              print(source.__name__, "->", len(found) - before)
+
+          # Duplicates
+          def url_key(u):
+              u = re.sub(r"^https?://", "", u.lower())
+              if "?mp=" not in u:
+                  u = u.split("?")[0]
+              return re.sub(r"/(;.*|stream(\.mp3)?|relay|listen\.mp3)?$", "", u)
+
+          def name_key(n):
+              n = re.sub(r"radio pakistan|\blive\b|\bonline\b", "", n.lower())
+              return re.sub(r"[^\w]|_", "", n)
+
+          urls = {}
+          for name, url, info in found:
+              urls.setdefault(url_key(url), (name, url, info))
+
+          # Health check: asal audio aa rahi hai ya nahin
+          def works(url):
+              r = subprocess.run(["curl", "-sL", "--proto", "=http,https", "--http0.9", "--max-time", "10",
+                                  "-A", UA, "-o", "/dev/null", "-w", "%{http_code}|%{size_download}|%{content_type}", url],
+                                 capture_output=True, text=True, errors="ignore")
+              code, size, ctype = (r.stdout.split("|", 2) + ["", "", ""])[:3]
+              ctype = ctype.lower()
+              if code != "200":
+                  return False
+              if "mpegurl" in ctype:
+                  return True
+              return float(size or 0) > 4000 and (not ctype or any(t in ctype for t in ("audio", "video", "ogg", "octet")))
+
+          with ThreadPoolExecutor(20) as pool:
+              status = dict(zip(urls, pool.map(lambda v: works(v[1]), urls.values())))
+
+          old_fails = {name_key(s["name"]): s.get("fails", 0) for s in old}
+          groups = {}
+          for k, (name, url, info) in urls.items():
+              groups.setdefault(name_key(name) or k, []).append((status[k], name, url, info))
+
+          BALOCH = r"baloch|quetta|gwadar|khuzdar|turbat|sibi|zhob|loralai|panjgur|chaman|lalkar|chiltan"
+          stations = []
+          for k, items in groups.items():
+              items.sort(key=lambda x: not x[0])   # chalne wala link pehle
+              ok, name = items[0][0], items[0][1]
+              info = {}
+              for it in items:
+                  for field, value in it[3].items():
+                      info[field] = info.get(field) or value
+              fails = 0 if ok else old_fails.get(k, MAX_FAILS) + 1
+              if not (ok or info.get("manual") or fails < MAX_FAILS):
                   continue
-              for i in data:
-                  url = (i.get("url_resolved") or i.get("url") or "").strip()
-                  name = " ".join(str(i.get("name", "")).split())
-                  if name and url.startswith("http") and i.get("lastcheckok") == 1:
-                      add(entry(name, url, region=i.get("state", ""), language=i.get("language", "")))
-              if data:
-                  fetched = True
-                  break
+              good = [u for o, _, u, _ in items if o] or [u for _, _, u, _ in items][:3]
+              region = info.get("region", "")
+              if re.search(BALOCH, (name + " " + region).lower()):
+                  region = "Balochistan"
+              band = "FM" if re.search(r"\bfm\b|fm\s*\d", name, re.I) else "MW" if re.search(r"\bmw\b|\bam\b|khz", name, re.I) else "Web"
+              e = {"name": name, "url": good[0], "band": band, "region": region,
+                   "urdu": bool(info.get("urdu")) or "urdu" in (name + " " + info.get("language", "")).lower()}
+              if good[1:]:
+                  e["mirrors"] = good[1:4]
+              if fails:
+                  e["fails"] = fails
+              if info.get("manual"):
+                  e["manual"] = True
+              stations.append(e)
 
-          if not fetched:  # API band ho to purani list mehfooz rahe
-              for s in old:
-                  add(s)
-
-          with open("pk_radio_api.json", "w", encoding="utf-8") as f:
-              json.dump({"radios": stations}, f, indent=2, ensure_ascii=False)
-          print("Total stations:", len(stations))
+          stations.sort(key=lambda s: (s["region"] != "Balochistan", s["name"].lower()))
+          working = sum(status.values())
+          if working < max(5, len(old) // 3):
+              print("Bohat kam links chale (network masla?). Purani list mehfooz rakhi gayi.")
+          else:
+              with open("pk_radio_api.json", "w", encoding="utf-8") as f:
+                  json.dump({"radios": stations}, f, indent=2, ensure_ascii=False)
+          report = f"Links mile: {len(urls)} | chal rahe: {working} | channels: {len(stations)}"
+          print(report)
+          if os.environ.get("GITHUB_STEP_SUMMARY"):
+              with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as f:
+                  f.write(report + "\n")
           EOF
+          python3 /tmp/radio.py
 
       - name: Save JSON
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add pk_radio_api.json
-          git diff --staged --quiet || (git commit -m "Auto update Pakistan radio stations" && git push)
+          if ! git diff --staged --quiet; then
+            git commit -m "Auto update Pakistan radio stations"
+            git pull --rebase
+            git push
+          fi
