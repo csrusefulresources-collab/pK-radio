@@ -9,7 +9,7 @@
       "mirrors": [
         "http://172.93.237.106:8147/;"
       ],
-      "fails": 1
+      "fails": 2
     },
     {
       "name": "Radio Pakistan FM 101 Quetta",
@@ -112,7 +112,7 @@
       "band": "Web",
       "region": "Online",
       "urdu": true,
-      "fails": 1
+      "fails": 2
     },
     {
       "name": "Dunya News",
@@ -244,7 +244,15 @@
       "url": "http://s33.myradiostream.com:13872/listen.m4a",
       "band": "FM",
       "region": "",
-      "urdu": false
+      "urdu": false,
+      "fails": 1
+    },
+    {
+      "name": "Forgotten Echoes",
+      "url": "https://usa14.fastcast4u.com/proxy/forgottenechoes?mp=/1",
+      "band": "Web",
+      "region": "",
+      "urdu": true
     },
     {
       "name": "FriendChatZone Radio",
@@ -314,7 +322,8 @@
       "url": "http://108.163.245.230:9152/;stream.mp3",
       "band": "FM",
       "region": "Sukkur",
-      "urdu": true
+      "urdu": true,
+      "fails": 1
     },
     {
       "name": "Jeay FM Larkana",
@@ -343,6 +352,13 @@
       "band": "Web",
       "region": "",
       "urdu": true
+    },
+    {
+      "name": "Liberty Lo-fi Beats",
+      "url": "https://cast5.my-control-panel.com/proxy/libertylofibeats/stream",
+      "band": "Web",
+      "region": "",
+      "urdu": false
     },
     {
       "name": "Life Style Radio",
@@ -454,7 +470,7 @@
       "band": "FM",
       "region": "Lahore",
       "urdu": false,
-      "fails": 1
+      "fails": 2
     },
     {
       "name": "Radio Pak Filmi",
@@ -554,7 +570,7 @@
       "band": "FM",
       "region": "",
       "urdu": false,
-      "fails": 1
+      "fails": 2
     },
     {
       "name": "Radio Pakistan Toronto",
@@ -581,7 +597,7 @@
       "urdu": false
     },
     {
-      "name": "Road Safety FM 95 NHMP National Highways &amp; Motorway Police",
+      "name": "Road Safety FM 95 NHMP National Highways & Motorway Police",
       "url": "http://37.157.242.104:22002/;",
       "band": "FM",
       "region": "",
@@ -698,7 +714,7 @@
       "band": "FM",
       "region": "",
       "urdu": true,
-      "fails": 1
+      "fails": 2
     },
     {
       "name": "The Mysticism Podcast",
