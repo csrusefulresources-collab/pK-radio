@@ -29,7 +29,8 @@
       "url": "http://fusion.shoutca.st:8266/stream",
       "band": "FM",
       "region": "Punjab",
-      "urdu": true
+      "urdu": true,
+      "fails": 1
     },
     {
       "name": "AK Radio Trarkhal",
@@ -68,7 +69,11 @@
       "url": "https://server.mediacast4u.stream/8010/stream",
       "band": "FM",
       "region": "",
-      "urdu": true
+      "urdu": true,
+      "mirrors": [
+        "https://radio.spiderhosters.com/listen/awamfm/radio.mp3"
+      ],
+      "fails": 1
     },
     {
       "name": "City FM 89",
@@ -144,8 +149,7 @@
       "url": "https://whmsonic.radio.gov.pk:8054/stream",
       "band": "FM",
       "region": "Khairpur",
-      "urdu": true,
-      "fails": 1
+      "urdu": true
     },
     {
       "name": "FM 101 Larkana",
@@ -215,8 +219,7 @@
       "url": "https://whmsonic.radio.gov.pk:8036/relay",
       "band": "FM",
       "region": "Rawalpindi",
-      "urdu": true,
-      "fails": 1
+      "urdu": true
     },
     {
       "name": "FM 97 Khanewal",
@@ -237,8 +240,7 @@
       "url": "http://s33.myradiostream.com:13872/listen.m4a",
       "band": "FM",
       "region": "",
-      "urdu": false,
-      "fails": 3
+      "urdu": false
     },
     {
       "name": "Forgotten Echoes",
@@ -325,7 +327,8 @@
       "urdu": true,
       "mirrors": [
         "https://ssl.rockhost.com/proxy/larkana?mp=/stream"
-      ]
+      ],
+      "fails": 1
     },
     {
       "name": "Kompis FM",
@@ -433,7 +436,8 @@
       "url": "https://gujratfm105-awazradionetwork.radioca.st/stream",
       "band": "Web",
       "region": "",
-      "urdu": false
+      "urdu": false,
+      "fails": 1
     },
     {
       "name": "Radio Bakwas",
@@ -478,7 +482,8 @@
       "url": "https://whmsonic.radio.gov.pk:7000/Dikhan",
       "band": "MW",
       "region": "Khyber Pakhtunkhwa",
-      "urdu": false
+      "urdu": false,
+      "fails": 1
     },
     {
       "name": "Radio Pakistan FM 101 Islamabad",
@@ -505,7 +510,8 @@
       "url": "https://whmsonic.radio.gov.pk:7012/stream?type=http&nocache=12",
       "band": "FM",
       "region": "Punjab",
-      "urdu": true
+      "urdu": true,
+      "fails": 1
     },
     {
       "name": "Radio Pakistan FM 101 Peshawar",
@@ -533,13 +539,10 @@
     },
     {
       "name": "Radio Pakistan Lahore",
-      "url": "https://whmsonic.radio.gov.pk:8026/relay?type=http&nocache=9",
+      "url": "https://radio.gov.pk/images/Radio%20Kashmir%20-%20Stereo%20Out.mp3",
       "band": "Web",
       "region": "Lahore",
-      "urdu": true,
-      "mirrors": [
-        "https://radio.gov.pk/images/Radio%20Kashmir%20-%20Stereo%20Out.mp3"
-      ]
+      "urdu": true
     },
     {
       "name": "Radio Pakistan Multan",
@@ -605,7 +608,8 @@
       "url": "https://stream.zeno.fm/it0dtirqvaluv",
       "band": "FM",
       "region": "",
-      "urdu": false
+      "urdu": false,
+      "fails": 1
     },
     {
       "name": "SACHAL sport live",
@@ -675,14 +679,16 @@
       "url": "https://sindhpolice-awazradionetwork.radioca.st/stream",
       "band": "FM",
       "region": "",
-      "urdu": false
+      "urdu": false,
+      "fails": 1
     },
     {
       "name": "Smile Fm 88.6",
       "url": "https://cc.vmakerhost.com/proxy/smile?mp=/live",
       "band": "FM",
       "region": "",
-      "urdu": false
+      "urdu": false,
+      "fails": 1
     },
     {
       "name": "Spice FM107",
