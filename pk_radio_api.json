@@ -9,7 +9,7 @@
       "mirrors": [
         "http://172.93.237.106:8147/;"
       ],
-      "fails": 2
+      "fails": 3
     },
     {
       "name": "Radio Pakistan FM 101 Quetta",
@@ -30,7 +30,8 @@
       "url": "http://fusion.shoutca.st:8266/stream",
       "band": "FM",
       "region": "Punjab",
-      "urdu": true
+      "urdu": true,
+      "fails": 1
     },
     {
       "name": "AK Radio Trarkhal",
@@ -112,7 +113,7 @@
       "band": "Web",
       "region": "Online",
       "urdu": true,
-      "fails": 2
+      "fails": 3
     },
     {
       "name": "Dunya News",
@@ -230,7 +231,8 @@
       "url": "https://s7.reliastream.com/proxy/tahash07?mp=/stream;",
       "band": "FM",
       "region": "",
-      "urdu": false
+      "urdu": false,
+      "fails": 1
     },
     {
       "name": "FM World Pakistan",
@@ -245,7 +247,7 @@
       "band": "FM",
       "region": "",
       "urdu": false,
-      "fails": 1
+      "fails": 2
     },
     {
       "name": "Forgotten Echoes",
@@ -322,8 +324,7 @@
       "url": "http://108.163.245.230:9152/;stream.mp3",
       "band": "FM",
       "region": "Sukkur",
-      "urdu": true,
-      "fails": 1
+      "urdu": true
     },
     {
       "name": "Jeay FM Larkana",
@@ -333,7 +334,8 @@
       "urdu": true,
       "mirrors": [
         "https://ssl.rockhost.com/proxy/larkana?mp=/stream"
-      ]
+      ],
+      "fails": 1
     },
     {
       "name": "Kompis FM",
@@ -441,7 +443,8 @@
       "url": "https://gujratfm105-awazradionetwork.radioca.st/stream",
       "band": "Web",
       "region": "",
-      "urdu": false
+      "urdu": false,
+      "fails": 1
     },
     {
       "name": "Radio Bakwas",
@@ -470,7 +473,7 @@
       "band": "FM",
       "region": "Lahore",
       "urdu": false,
-      "fails": 2
+      "fails": 3
     },
     {
       "name": "Radio Pak Filmi",
@@ -481,6 +484,13 @@
       "mirrors": [
         "http://74.91.125.187:8214/stream/;"
       ]
+    },
+    {
+      "name": "Radio Pakistan D.I. Khan MW 711",
+      "url": "https://whmsonic.radio.gov.pk:7000/Dikhan",
+      "band": "MW",
+      "region": "Khyber Pakhtunkhwa",
+      "urdu": false
     },
     {
       "name": "Radio Pakistan FM 101 Islamabad",
@@ -570,7 +580,7 @@
       "band": "FM",
       "region": "",
       "urdu": false,
-      "fails": 2
+      "fails": 3
     },
     {
       "name": "Radio Pakistan Toronto",
@@ -615,7 +625,8 @@
       "url": "https://stream.zeno.fm/it0dtirqvaluv",
       "band": "FM",
       "region": "",
-      "urdu": false
+      "urdu": false,
+      "fails": 1
     },
     {
       "name": "SACHAL sport live",
@@ -685,14 +696,16 @@
       "url": "https://sindhpolice-awazradionetwork.radioca.st/stream",
       "band": "FM",
       "region": "",
-      "urdu": false
+      "urdu": false,
+      "fails": 1
     },
     {
       "name": "Smile Fm 88.6",
       "url": "https://cc.vmakerhost.com/proxy/smile?mp=/live",
       "band": "FM",
       "region": "",
-      "urdu": false
+      "urdu": false,
+      "fails": 1
     },
     {
       "name": "Spice FM107",
@@ -714,7 +727,7 @@
       "band": "FM",
       "region": "",
       "urdu": true,
-      "fails": 2
+      "fails": 3
     },
     {
       "name": "The Mysticism Podcast",
