@@ -8,8 +8,7 @@
       "urdu": true,
       "mirrors": [
         "http://172.93.237.106:8147/;"
-      ],
-      "fails": 3
+      ]
     },
     {
       "name": "Radio Pakistan FM 101 Quetta",
@@ -30,8 +29,7 @@
       "url": "http://fusion.shoutca.st:8266/stream",
       "band": "FM",
       "region": "Punjab",
-      "urdu": true,
-      "fails": 1
+      "urdu": true
     },
     {
       "name": "AK Radio Trarkhal",
@@ -108,14 +106,6 @@
       "urdu": true
     },
     {
-      "name": "Dreammedia Radio",
-      "url": "https://streaming.radio.co/s10390b639/listen",
-      "band": "Web",
-      "region": "Online",
-      "urdu": true,
-      "fails": 3
-    },
-    {
       "name": "Dunya News",
       "url": "https://imob.dunyanews.tv/live/rddaudrgn.sdp/playlist.m3u8",
       "band": "Web",
@@ -154,7 +144,8 @@
       "url": "https://whmsonic.radio.gov.pk:8054/stream",
       "band": "FM",
       "region": "Khairpur",
-      "urdu": true
+      "urdu": true,
+      "fails": 1
     },
     {
       "name": "FM 101 Larkana",
@@ -224,15 +215,15 @@
       "url": "https://whmsonic.radio.gov.pk:8036/relay",
       "band": "FM",
       "region": "Rawalpindi",
-      "urdu": true
+      "urdu": true,
+      "fails": 1
     },
     {
       "name": "FM 97 Khanewal",
       "url": "https://s7.reliastream.com/proxy/tahash07?mp=/stream;",
       "band": "FM",
       "region": "",
-      "urdu": false,
-      "fails": 1
+      "urdu": false
     },
     {
       "name": "FM World Pakistan",
@@ -247,7 +238,7 @@
       "band": "FM",
       "region": "",
       "urdu": false,
-      "fails": 2
+      "fails": 3
     },
     {
       "name": "Forgotten Echoes",
@@ -334,8 +325,7 @@
       "urdu": true,
       "mirrors": [
         "https://ssl.rockhost.com/proxy/larkana?mp=/stream"
-      ],
-      "fails": 1
+      ]
     },
     {
       "name": "Kompis FM",
@@ -443,8 +433,7 @@
       "url": "https://gujratfm105-awazradionetwork.radioca.st/stream",
       "band": "Web",
       "region": "",
-      "urdu": false,
-      "fails": 1
+      "urdu": false
     },
     {
       "name": "Radio Bakwas",
@@ -472,8 +461,7 @@
       "url": "https://cc.vmakerhost.com/proxy/karachi?mp=/stream",
       "band": "FM",
       "region": "Lahore",
-      "urdu": false,
-      "fails": 3
+      "urdu": false
     },
     {
       "name": "Radio Pak Filmi",
@@ -575,14 +563,6 @@
       "urdu": true
     },
     {
-      "name": "Radio Pakistan Planet FM 87.6",
-      "url": "https://whmsonic.radio.gov.pk:7000/stream?type=http&nocache=12",
-      "band": "FM",
-      "region": "",
-      "urdu": false,
-      "fails": 3
-    },
-    {
       "name": "Radio Pakistan Toronto",
       "url": "https://s3.radio.co/s3b10a57ef/listen",
       "band": "Web",
@@ -625,8 +605,7 @@
       "url": "https://stream.zeno.fm/it0dtirqvaluv",
       "band": "FM",
       "region": "",
-      "urdu": false,
-      "fails": 1
+      "urdu": false
     },
     {
       "name": "SACHAL sport live",
@@ -696,16 +675,14 @@
       "url": "https://sindhpolice-awazradionetwork.radioca.st/stream",
       "band": "FM",
       "region": "",
-      "urdu": false,
-      "fails": 1
+      "urdu": false
     },
     {
       "name": "Smile Fm 88.6",
       "url": "https://cc.vmakerhost.com/proxy/smile?mp=/live",
       "band": "FM",
       "region": "",
-      "urdu": false,
-      "fails": 1
+      "urdu": false
     },
     {
       "name": "Spice FM107",
@@ -720,14 +697,6 @@
       "band": "FM",
       "region": "Online",
       "urdu": false
-    },
-    {
-      "name": "Suno Pakistan FM 89.4 Urdu",
-      "url": "https://stream.sunofm.pk/urdu",
-      "band": "FM",
-      "region": "",
-      "urdu": true,
-      "fails": 3
     },
     {
       "name": "The Mysticism Podcast",
