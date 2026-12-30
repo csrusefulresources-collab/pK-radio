@@ -29,7 +29,8 @@
       "url": "http://fusion.shoutca.st:8266/stream",
       "band": "FM",
       "region": "Punjab",
-      "urdu": true
+      "urdu": true,
+      "fails": 1
     },
     {
       "name": "AK Radio Trarkhal",
@@ -291,8 +292,7 @@
       "url": "https://stream.zeno.fm/t961q1d0vp6vv/",
       "band": "FM",
       "region": "Nawabshah",
-      "urdu": true,
-      "fails": 1
+      "urdu": true
     },
     {
       "name": "Hum FM 106",
@@ -313,8 +313,7 @@
       "url": "http://108.163.245.230:9152/;stream.mp3",
       "band": "FM",
       "region": "Sukkur",
-      "urdu": true,
-      "fails": 1
+      "urdu": true
     },
     {
       "name": "Jeay FM Larkana",
@@ -324,7 +323,8 @@
       "urdu": true,
       "mirrors": [
         "https://ssl.rockhost.com/proxy/larkana?mp=/stream"
-      ]
+      ],
+      "fails": 1
     },
     {
       "name": "Kompis FM",
@@ -432,7 +432,8 @@
       "url": "https://gujratfm105-awazradionetwork.radioca.st/stream",
       "band": "Web",
       "region": "",
-      "urdu": false
+      "urdu": false,
+      "fails": 1
     },
     {
       "name": "Radio Bakwas",
@@ -477,7 +478,8 @@
       "url": "https://whmsonic.radio.gov.pk:7000/Dikhan",
       "band": "MW",
       "region": "Khyber Pakhtunkhwa",
-      "urdu": false
+      "urdu": false,
+      "fails": 1
     },
     {
       "name": "Radio Pakistan FM 101 Islamabad",
@@ -604,15 +606,15 @@
       "url": "https://stream.zeno.fm/it0dtirqvaluv",
       "band": "FM",
       "region": "",
-      "urdu": false
+      "urdu": false,
+      "fails": 1
     },
     {
       "name": "SACHAL sport live",
       "url": "http://167.114.131.90:2758/stream2",
       "band": "Web",
       "region": "Sindh",
-      "urdu": false,
-      "fails": 1
+      "urdu": false
     },
     {
       "name": "Samaa FM 107.4 Bahawalpur",
@@ -668,23 +670,15 @@
       "url": "http://167.114.131.90:2758/;stream",
       "band": "FM",
       "region": "Online",
-      "urdu": false,
-      "fails": 1
+      "urdu": false
     },
     {
       "name": "Sindh Police FM 88.6",
       "url": "https://sindhpolice-awazradionetwork.radioca.st/stream",
       "band": "FM",
       "region": "",
-      "urdu": false
-    },
-    {
-      "name": "Smile Fm 88.6",
-      "url": "https://cc.vmakerhost.com/proxy/smile?mp=/live",
-      "band": "FM",
-      "region": "",
       "urdu": false,
-      "fails": 3
+      "fails": 1
     },
     {
       "name": "Spice FM107",
