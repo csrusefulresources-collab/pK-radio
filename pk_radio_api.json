@@ -312,7 +312,8 @@
       "url": "http://108.163.245.230:9152/;stream.mp3",
       "band": "FM",
       "region": "Sukkur",
-      "urdu": true
+      "urdu": true,
+      "fails": 1
     },
     {
       "name": "Jeay FM Larkana",
@@ -371,7 +372,8 @@
       "url": "http://s2.free-shoutcast.com:18200/;",
       "band": "FM",
       "region": "",
-      "urdu": false
+      "urdu": false,
+      "fails": 1
     },
     {
       "name": "Lyca Radio 1458",
@@ -476,7 +478,7 @@
       "band": "MW",
       "region": "Khyber Pakhtunkhwa",
       "urdu": false,
-      "fails": 2
+      "fails": 3
     },
     {
       "name": "Radio Pakistan FM 101 Islamabad",
@@ -671,6 +673,13 @@
     {
       "name": "Sindh Police FM 88.6",
       "url": "https://sindhpolice-awazradionetwork.radioca.st/stream",
+      "band": "FM",
+      "region": "",
+      "urdu": false
+    },
+    {
+      "name": "Smile Fm 88.6",
+      "url": "https://cc.vmakerhost.com/proxy/smile?mp=/live",
       "band": "FM",
       "region": "",
       "urdu": false
