@@ -29,7 +29,8 @@
       "url": "http://fusion.shoutca.st:8266/stream",
       "band": "FM",
       "region": "Punjab",
-      "urdu": true
+      "urdu": true,
+      "fails": 1
     },
     {
       "name": "AK Radio Trarkhal",
@@ -57,6 +58,13 @@
       "urdu": true
     },
     {
+      "name": "Ash FM",
+      "url": "https://ashfm.radioca.st/stream",
+      "band": "FM",
+      "region": "",
+      "urdu": true
+    },
+    {
       "name": "Asian Sound Radio",
       "url": "https://listen-lycaradio.sharp-stream.com/802_asian_sound_radio_192_mp3",
       "band": "Web",
@@ -68,6 +76,13 @@
       "url": "https://server.mediacast4u.stream/8010/stream",
       "band": "FM",
       "region": "",
+      "urdu": true
+    },
+    {
+      "name": "Bol FM 88",
+      "url": "https://stream.zeno.fm/c65hrxz3llbuv",
+      "band": "FM",
+      "region": "Punjab",
       "urdu": true
     },
     {
@@ -140,6 +155,13 @@
       "urdu": false
     },
     {
+      "name": "FM 101 Faisalabad",
+      "url": "https://whmsonic.radio.gov.pk:8024/relay",
+      "band": "FM",
+      "region": "Punjab",
+      "urdu": true
+    },
+    {
       "name": "FM 101 Khairpur",
       "url": "https://whmsonic.radio.gov.pk:8054/stream",
       "band": "FM",
@@ -165,6 +187,13 @@
       "url": "https://whmsonic.radio.gov.pk:8040/relay",
       "band": "FM",
       "region": "Sargodha",
+      "urdu": true
+    },
+    {
+      "name": "FM 101 Sialkot",
+      "url": "https://whmsonic.radio.gov.pk:8038/relay",
+      "band": "FM",
+      "region": "Punjab",
       "urdu": true
     },
     {
@@ -266,6 +295,13 @@
       "urdu": true
     },
     {
+      "name": "God Stands TV Radio",
+      "url": "https://radio.godstands.tv:8443/stream",
+      "band": "Web",
+      "region": "Punjab",
+      "urdu": true
+    },
+    {
       "name": "Highrise 24/7 Radio - PAKISTAN",
       "url": "http://78.154.103.2:9326/stream",
       "band": "Web",
@@ -294,6 +330,13 @@
       "urdu": true
     },
     {
+      "name": "Hot FM Quran",
+      "url": "https://cc.vmakerhost.com/proxy/hotback2?mp=/stream",
+      "band": "FM",
+      "region": "",
+      "urdu": false
+    },
+    {
       "name": "Hum FM 106",
       "url": "https://server.mediacast4u.stream/8002/stream;;",
       "band": "FM",
@@ -312,8 +355,7 @@
       "url": "http://108.163.245.230:9152/;stream.mp3",
       "band": "FM",
       "region": "Sukkur",
-      "urdu": true,
-      "fails": 1
+      "urdu": true
     },
     {
       "name": "Jeay FM Larkana",
@@ -323,7 +365,8 @@
       "urdu": true,
       "mirrors": [
         "https://ssl.rockhost.com/proxy/larkana?mp=/stream"
-      ]
+      ],
+      "fails": 1
     },
     {
       "name": "Kompis FM",
@@ -372,8 +415,7 @@
       "url": "http://s2.free-shoutcast.com:18200/;",
       "band": "FM",
       "region": "",
-      "urdu": false,
-      "fails": 1
+      "urdu": false
     },
     {
       "name": "Lyca Radio 1458",
@@ -381,6 +423,41 @@
       "band": "Web",
       "region": "London",
       "urdu": false
+    },
+    {
+      "name": "Madani Channel Urdu",
+      "url": "https://audio.madanichannel.tv/listen/urdu_live/radio.mp3",
+      "band": "Web",
+      "region": "Sindh",
+      "urdu": true
+    },
+    {
+      "name": "Mast FM 103 Faisalabad",
+      "url": "https://stream.mastfm103.net/faisalabad",
+      "band": "FM",
+      "region": "Punjab",
+      "urdu": true
+    },
+    {
+      "name": "Mast FM 103 Karachi",
+      "url": "https://stream.mastfm103.net/karachi",
+      "band": "FM",
+      "region": "Sindh",
+      "urdu": true
+    },
+    {
+      "name": "Mast FM 103 Lahore",
+      "url": "https://stream.mastfm103.net/lahore",
+      "band": "FM",
+      "region": "Punjab",
+      "urdu": true
+    },
+    {
+      "name": "Mast FM 103 Multan",
+      "url": "https://stream.mastfm103.net/multan",
+      "band": "FM",
+      "region": "Punjab",
+      "urdu": true
     },
     {
       "name": "Mera FM 107.4",
@@ -432,7 +509,8 @@
       "url": "https://gujratfm105-awazradionetwork.radioca.st/stream",
       "band": "Web",
       "region": "",
-      "urdu": false
+      "urdu": false,
+      "fails": 1
     },
     {
       "name": "Radio Bakwas",
@@ -446,6 +524,20 @@
       "url": "http://philae.shoutca.st:14176/stream",
       "band": "Web",
       "region": "",
+      "urdu": true
+    },
+    {
+      "name": "Radio FM World Pakistan",
+      "url": "https://stream.zeno.fm/tty4gmu30ehvv",
+      "band": "FM",
+      "region": "",
+      "urdu": true
+    },
+    {
+      "name": "Radio Kinnaird",
+      "url": "https://radio.kinnaird.edu.pk/radio/8000/radio.mp3",
+      "band": "Web",
+      "region": "Punjab",
       "urdu": true
     },
     {
@@ -473,14 +565,6 @@
       ]
     },
     {
-      "name": "Radio Pakistan D.I. Khan MW 711",
-      "url": "https://whmsonic.radio.gov.pk:7000/Dikhan",
-      "band": "MW",
-      "region": "Khyber Pakhtunkhwa",
-      "urdu": false,
-      "fails": 3
-    },
-    {
       "name": "Radio Pakistan FM 101 Islamabad",
       "url": "https://whmsonic.radio.gov.pk:7008/stream?type=http&nocache=12",
       "band": "FM",
@@ -505,7 +589,10 @@
       "url": "https://whmsonic.radio.gov.pk:7012/stream?type=http&nocache=12",
       "band": "FM",
       "region": "Punjab",
-      "urdu": true
+      "urdu": true,
+      "mirrors": [
+        "https://whmsonic.radio.gov.pk:7000/101lahore"
+      ]
     },
     {
       "name": "Radio Pakistan FM 101 Peshawar",
@@ -605,7 +692,8 @@
       "url": "https://stream.zeno.fm/it0dtirqvaluv",
       "band": "FM",
       "region": "",
-      "urdu": false
+      "urdu": false,
+      "fails": 1
     },
     {
       "name": "SACHAL sport live",
@@ -675,14 +763,16 @@
       "url": "https://sindhpolice-awazradionetwork.radioca.st/stream",
       "band": "FM",
       "region": "",
-      "urdu": false
+      "urdu": false,
+      "fails": 1
     },
     {
       "name": "Smile Fm 88.6",
       "url": "https://cc.vmakerhost.com/proxy/smile?mp=/live",
       "band": "FM",
       "region": "",
-      "urdu": false
+      "urdu": false,
+      "fails": 1
     },
     {
       "name": "Spice FM107",
@@ -696,7 +786,10 @@
       "url": "http://51.255.235.165:5476/;stream",
       "band": "FM",
       "region": "Online",
-      "urdu": false
+      "urdu": true,
+      "mirrors": [
+        "https://stream.sunofmradio.com:8443/URDURECORD"
+      ]
     },
     {
       "name": "The Mysticism Podcast",
