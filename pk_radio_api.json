@@ -29,8 +29,7 @@
       "url": "http://fusion.shoutca.st:8266/stream",
       "band": "FM",
       "region": "Punjab",
-      "urdu": true,
-      "fails": 1
+      "urdu": true
     },
     {
       "name": "AK Radio Trarkhal",
@@ -323,8 +322,7 @@
       "urdu": true,
       "mirrors": [
         "https://ssl.rockhost.com/proxy/larkana?mp=/stream"
-      ],
-      "fails": 1
+      ]
     },
     {
       "name": "Kompis FM",
@@ -432,8 +430,7 @@
       "url": "https://gujratfm105-awazradionetwork.radioca.st/stream",
       "band": "Web",
       "region": "",
-      "urdu": false,
-      "fails": 1
+      "urdu": false
     },
     {
       "name": "Radio Bakwas",
@@ -479,7 +476,7 @@
       "band": "MW",
       "region": "Khyber Pakhtunkhwa",
       "urdu": false,
-      "fails": 1
+      "fails": 2
     },
     {
       "name": "Radio Pakistan FM 101 Islamabad",
@@ -606,8 +603,7 @@
       "url": "https://stream.zeno.fm/it0dtirqvaluv",
       "band": "FM",
       "region": "",
-      "urdu": false,
-      "fails": 1
+      "urdu": false
     },
     {
       "name": "SACHAL sport live",
@@ -677,8 +673,7 @@
       "url": "https://sindhpolice-awazradionetwork.radioca.st/stream",
       "band": "FM",
       "region": "",
-      "urdu": false,
-      "fails": 1
+      "urdu": false
     },
     {
       "name": "Spice FM107",
