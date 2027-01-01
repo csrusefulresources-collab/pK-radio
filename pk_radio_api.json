@@ -15,7 +15,8 @@
       "url": "https://whmsonic.radio.gov.pk:7020/stream?type=http&nocache=12",
       "band": "FM",
       "region": "Balochistan",
-      "urdu": true
+      "urdu": true,
+      "fails": 1
     },
     {
       "name": "Radio Pakistan Quetta MW",
@@ -29,7 +30,8 @@
       "url": "http://fusion.shoutca.st:8266/stream",
       "band": "FM",
       "region": "Punjab",
-      "urdu": true
+      "urdu": true,
+      "fails": 1
     },
     {
       "name": "AK Radio Trarkhal",
@@ -249,7 +251,8 @@
       "url": "https://s7.reliastream.com/proxy/tahash07?mp=/stream;",
       "band": "FM",
       "region": "",
-      "urdu": false
+      "urdu": false,
+      "fails": 1
     },
     {
       "name": "FM World Pakistan",
@@ -528,7 +531,8 @@
       "url": "https://gujratfm105-awazradionetwork.radioca.st/stream",
       "band": "Web",
       "region": "",
-      "urdu": false
+      "urdu": false,
+      "fails": 1
     },
     {
       "name": "Radio Bakwas",
@@ -594,13 +598,10 @@
     },
     {
       "name": "Radio Pakistan FM 101 Karachi",
-      "url": "https://whmsonic.radio.gov.pk:7014/stream?type=http&nocache=12",
+      "url": "https://whmsonic.radio.gov.pk:8048/stream",
       "band": "FM",
       "region": "Sindh",
-      "urdu": true,
-      "mirrors": [
-        "https://whmsonic.radio.gov.pk:8048/stream"
-      ]
+      "urdu": true
     },
     {
       "name": "Radio Pakistan FM 101 Lahore",
@@ -627,7 +628,8 @@
       "url": "https://whmsonic.radio.gov.pk:8042/stream",
       "band": "MW",
       "region": "Hyderabad",
-      "urdu": true
+      "urdu": true,
+      "fails": 1
     },
     {
       "name": "Radio Pakistan Islamabad",
@@ -710,7 +712,8 @@
       "url": "https://stream.zeno.fm/it0dtirqvaluv",
       "band": "FM",
       "region": "",
-      "urdu": false
+      "urdu": false,
+      "fails": 1
     },
     {
       "name": "SACHAL sport live",
@@ -780,7 +783,8 @@
       "url": "https://sindhpolice-awazradionetwork.radioca.st/stream",
       "band": "FM",
       "region": "",
-      "urdu": false
+      "urdu": false,
+      "fails": 1
     },
     {
       "name": "Smile Fm 88.6",
@@ -788,7 +792,7 @@
       "band": "FM",
       "region": "",
       "urdu": false,
-      "fails": 2
+      "fails": 3
     },
     {
       "name": "Spice FM107",
