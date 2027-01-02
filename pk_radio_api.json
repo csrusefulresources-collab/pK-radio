@@ -172,8 +172,7 @@
       "url": "https://whmsonic.radio.gov.pk:8054/stream",
       "band": "FM",
       "region": "Khairpur",
-      "urdu": true,
-      "fails": 1
+      "urdu": true
     },
     {
       "name": "FM 101 Larkana",
@@ -257,7 +256,8 @@
       "url": "https://s7.reliastream.com/proxy/tahash07?mp=/stream;",
       "band": "FM",
       "region": "",
-      "urdu": false
+      "urdu": false,
+      "fails": 1
     },
     {
       "name": "FM World Pakistan",
@@ -721,6 +721,13 @@
       "urdu": false
     },
     {
+      "name": "SACHAL",
+      "url": "http://usa3.fastcast4u.com:2758/stream3?type=http&nocache=12",
+      "band": "Web",
+      "region": "",
+      "urdu": true
+    },
+    {
       "name": "SACHAL sport live",
       "url": "http://167.114.131.90:2758/stream2",
       "band": "Web",
@@ -753,7 +760,8 @@
       "url": "https://ice8.securenetsystems.net/SGTRADIO",
       "band": "Web",
       "region": "Houston",
-      "urdu": false
+      "urdu": false,
+      "fails": 1
     },
     {
       "name": "Sawt ul Quran Radio Pakistan Live",
@@ -786,6 +794,13 @@
     {
       "name": "Sindh Police FM 88.6",
       "url": "https://sindhpolice-awazradionetwork.radioca.st/stream",
+      "band": "FM",
+      "region": "",
+      "urdu": false
+    },
+    {
+      "name": "Smile Fm 88.6",
+      "url": "https://cc.vmakerhost.com/proxy/smile?mp=/live",
       "band": "FM",
       "region": "",
       "urdu": false
