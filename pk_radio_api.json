@@ -15,8 +15,7 @@
       "url": "https://whmsonic.radio.gov.pk:7020/stream?type=http&nocache=12",
       "band": "FM",
       "region": "Balochistan",
-      "urdu": true,
-      "fails": 1
+      "urdu": true
     },
     {
       "name": "Radio Pakistan Quetta MW",
@@ -30,8 +29,7 @@
       "url": "http://fusion.shoutca.st:8266/stream",
       "band": "FM",
       "region": "Punjab",
-      "urdu": true,
-      "fails": 1
+      "urdu": true
     },
     {
       "name": "AK Radio Trarkhal",
@@ -122,6 +120,13 @@
       "urdu": true
     },
     {
+      "name": "Dreammedia Radio",
+      "url": "https://streaming.radio.co/s10390b639/listen",
+      "band": "Web",
+      "region": "Online",
+      "urdu": true
+    },
+    {
       "name": "Dunya News",
       "url": "https://imob.dunyanews.tv/live/rddaudrgn.sdp/playlist.m3u8",
       "band": "Web",
@@ -167,7 +172,8 @@
       "url": "https://whmsonic.radio.gov.pk:8054/stream",
       "band": "FM",
       "region": "Khairpur",
-      "urdu": true
+      "urdu": true,
+      "fails": 1
     },
     {
       "name": "FM 101 Larkana",
@@ -251,8 +257,7 @@
       "url": "https://s7.reliastream.com/proxy/tahash07?mp=/stream;",
       "band": "FM",
       "region": "",
-      "urdu": false,
-      "fails": 1
+      "urdu": false
     },
     {
       "name": "FM World Pakistan",
@@ -531,8 +536,7 @@
       "url": "https://gujratfm105-awazradionetwork.radioca.st/stream",
       "band": "Web",
       "region": "",
-      "urdu": false,
-      "fails": 1
+      "urdu": false
     },
     {
       "name": "Radio Bakwas",
@@ -601,7 +605,10 @@
       "url": "https://whmsonic.radio.gov.pk:8048/stream",
       "band": "FM",
       "region": "Sindh",
-      "urdu": true
+      "urdu": true,
+      "mirrors": [
+        "https://whmsonic.radio.gov.pk:7014/stream"
+      ]
     },
     {
       "name": "Radio Pakistan FM 101 Lahore",
@@ -628,8 +635,7 @@
       "url": "https://whmsonic.radio.gov.pk:8042/stream",
       "band": "MW",
       "region": "Hyderabad",
-      "urdu": true,
-      "fails": 1
+      "urdu": true
     },
     {
       "name": "Radio Pakistan Islamabad",
@@ -712,8 +718,7 @@
       "url": "https://stream.zeno.fm/it0dtirqvaluv",
       "band": "FM",
       "region": "",
-      "urdu": false,
-      "fails": 1
+      "urdu": false
     },
     {
       "name": "SACHAL sport live",
@@ -783,16 +788,7 @@
       "url": "https://sindhpolice-awazradionetwork.radioca.st/stream",
       "band": "FM",
       "region": "",
-      "urdu": false,
-      "fails": 1
-    },
-    {
-      "name": "Smile Fm 88.6",
-      "url": "https://cc.vmakerhost.com/proxy/smile?mp=/live",
-      "band": "FM",
-      "region": "",
-      "urdu": false,
-      "fails": 3
+      "urdu": false
     },
     {
       "name": "Spice FM107",
